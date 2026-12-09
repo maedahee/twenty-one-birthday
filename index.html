@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3e8d7">
+  <meta name="description" content="A little birthday love letter for her 21st.">
+  <title>For my favorite girl — Twenty One</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3e8d7;
+      --paper-light: #fbf5eb;
+      --ink: #38281f;
+      --muted: #7e6a59;
+      --rust: #b8593b;
+      --rose: #d7a08a;
+      --gold: #d3a454;
+      --line: rgba(56, 40, 31, .2);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(100% - 72px, 1440px);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rust);
+      border-radius: 50%;
+      color: var(--rust);
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .topbar nav { display: flex; gap: 30px; }
+    .topbar nav a { text-decoration: none; }
+    .topbar nav a:hover { color: var(--rust); }
+
+    .hero {
+      min-height: min(760px, calc(100svh - 82px));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr);
+      align-items: center;
+      gap: 5vw;
+      padding-block: 72px 86px;
+      position: relative;
+    }
+
+    .hero-copy { position: relative; z-index: 1; }
+
+    .eyebrow, .section-kicker {
+      margin: 0 0 22px;
+      color: var(--rust);
+      font-size: 11px;
+      letter-spacing: .2em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(76px, 12.2vw, 174px);
+      font-weight: 400;
+      letter-spacing: -.085em;
+      line-height: .78;
+    }
+
+    h1 span { display: block; }
+    h1 .second-line { padding-left: 13%; color: var(--rust); }
+
+    .hero-note {
+      max-width: 330px;
+      margin: 40px 0 0 8px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .hero-note em { color: var(--ink); }
+
+    .hero-art {
+      width: min(100%, 430px);
+      justify-self: center;
+      position: relative;
+      transform: rotate(3deg);
+    }
+
+    .photo {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 70% 22%, rgba(251, 231, 189, .78), transparent 25%),
+        radial-gradient(ellipse at 28% 80%, rgba(156, 71, 51, .42), transparent 36%),
+        linear-gradient(145deg, #d9a183, #a9563e 55%, #754334);
+      color: var(--paper-light);
+      isolation: isolate;
+    }
+
+    .photo::before, .photo::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: .8;
+    }
+
+    .photo::before {
+      width: 55%;
+      aspect-ratio: 1;
+      right: -9%;
+      bottom: -19%;
+      background: rgba(246, 202, 145, .48);
+    }
+
+    .photo::after {
+      width: 38%;
+      aspect-ratio: 1;
+      left: -12%;
+      top: 16%;
+      background: rgba(255, 227, 181, .28);
+    }
+
+    .photo.hero-photo {
+      aspect-ratio: 4 / 5;
+      border: 10px solid var(--paper-light);
+      box-shadow: 0 22px 55px rgba(79, 45, 28, .18);
+    }
+
+    .photo.photo-02 {
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 220, 165, .62), transparent 27%),
+        linear-gradient(135deg, #bf7654, #774538);
+    }
+
+    .photo.photo-03 {
+      background:
+        radial-gradient(ellipse at 70% 18%, rgba(255, 221, 175, .58), transparent 24%),
+        linear-gradient(150deg, #d3a46f, #a45b48 62%, #614135);
+    }
+
+    .photo.photo-04 {
+      background:
+        radial-gradient(ellipse at 35% 18%, rgba(249, 218, 179, .64), transparent 28%),
+        linear-gradient(160deg, #bb8068, #7a4b41);
+    }
+
+    .photo.photo-05 {
+      background:
+        radial-gradient(ellipse at 68% 28%, rgba(255, 229, 180, .6), transparent 27%),
+        linear-gradient(145deg, #d6ad71, #b6694c 67%, #794637);
+    }
+
+    .photo.photo-06 {
+      background:
+        radial-gradient(ellipse at 24% 25%, rgba(255, 229, 183, .6), transparent 26%),
+        linear-gradient(145deg, #c78569, #8d5041 65%, #583b32);
+    }
+
+    .photo-label {
+      position: absolute;
+      inset: auto 16px 15px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 8px rgba(35, 18, 12, .5);
+    }
+
+    .photo-label span:last-child {
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .photo > img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-sticker {
+      position: absolute;
+      z-index: 1;
+      right: -30px;
+      top: 5%;
+      width: 92px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.1;
+      text-align: center;
+      transform: rotate(12deg);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--rust);
+    }
+
+    .love-note {
+      padding-block: 105px 120px;
+      background: var(--ink);
+      color: var(--paper-light);
+    }
+
+    .love-note-inner {
+      width: min(100% - 72px, 1040px);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: .55fr 1.45fr;
+      gap: 50px;
+    }
+
+    .love-note .section-kicker { color: #e3b57c; }
+    .note-heading {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .note-copy {
+      max-width: 620px;
+      margin: 7px 0 0;
+      color: #ddcabb;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.2vw, 26px);
+      line-height: 1.55;
+    }
+
+    .note-signoff {
+      display: block;
+      margin-top: 30px;
+      color: #e3b57c;
+      font-size: 10px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .memories {
+      padding-block: 110px 120px;
+    }
+
+    .memories-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+
+    .memories-heading .section-kicker { margin-bottom: 12px; }
+
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(46px, 7vw, 92px);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .9;
+    }
+
+    .memories-aside {
+      max-width: 210px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr 1fr;
+      align-items: start;
+      gap: 18px;
+    }
+
+    .memory-card { margin: 0; }
+    .memory-card:nth-child(2) { margin-top: 76px; }
+    .memory-card:nth-child(3) { margin-top: 26px; }
+    .memory-card .photo { aspect-ratio: 4 / 5; }
+    .memory-card:nth-child(2) .photo { aspect-ratio: 4 / 5.4; }
+    .memory-card:nth-child(3) .photo { aspect-ratio: 4 / 4.8; }
+
+    .memory-card figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .memory-card figcaption span:first-child { color: var(--ink); }
+
+    .little-things {
+      padding-block: 86px;
+      background: #e6d3bd;
+    }
+
+    .little-things-inner {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 8vw;
+    }
+
+    .little-things h2 { max-width: 500px; }
+    .little-things .section-kicker { margin-bottom: 18px; }
+
+    .things-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .things-list li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: clamp(17px, 2vw, 23px);
+    }
+
+    .things-list li span {
+      color: var(--rust);
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    .closing {
+      padding-block: 105px 80px;
+      text-align: center;
+    }
+
+    .closing .section-kicker { margin-bottom: 19px; }
+    .closing h2 {
+      max-width: 850px;
+      margin-inline: auto;
+      font-size: clamp(55px, 10.5vw, 136px);
+      line-height: .82;
+    }
+
+    .closing h2 em { color: var(--rust); font-weight: 400; }
+    .closing .photo {
+      width: min(340px, 70%);
+      aspect-ratio: 4 / 3;
+      margin: 44px auto 0;
+    }
+
+    .closing-note {
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+
+    footer {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    footer a { text-decoration: none; }
+
+    @media (min-width: 1450px) {
+      h1 { font-size: 174px; }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 36px, 580px); }
+      .topbar { min-height: 66px; font-size: 9px; }
+      .topbar nav { gap: 15px; }
+      .topbar nav a:last-child { display: none; }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding-block: 70px 82px;
+      }
+
+      h1 { font-size: clamp(78px, 19vw, 138px); }
+      .hero-note { margin-top: 27px; font-size: 17px; }
+      .hero-art { width: min(78%, 340px); justify-self: end; margin-right: 7%; }
+      .hero-sticker { right: -25px; width: 76px; font-size: 14px; }
+      .scroll-cue { bottom: 25px; }
+
+      .love-note { padding-block: 72px 78px; }
+      .love-note-inner {
+        width: min(100% - 36px, 580px);
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .note-heading { max-width: 420px; }
+      .note-copy { font-size: 20px; }
+      .memories { padding-block: 76px 82px; }
+      .memories-heading { align-items: start; flex-direction: column; gap: 18px; margin-bottom: 30px; }
+      .memories-aside { max-width: 310px; }
+      .memory-grid { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+      .memory-card:nth-child(2), .memory-card:nth-child(3) { margin-top: 0; }
+      .memory-card:nth-child(2) { margin-top: 38px; }
+      .memory-card:nth-child(3) { margin-top: -26px; }
+      .memory-card .photo, .memory-card:nth-child(2) .photo, .memory-card:nth-child(3) .photo { aspect-ratio: 4 / 5; }
+
+      .little-things { padding-block: 68px; }
+      .little-things-inner { grid-template-columns: 1fr; gap: 32px; }
+      .little-things h2 { max-width: 380px; }
+      .things-list li { padding: 13px 0; }
+      .closing { padding-block: 76px 60px; }
+      .closing .photo { width: min(280px, 74%); }
+      footer { min-height: 66px; font-size: 8px; }
+    }
+
+    @media (max-width: 390px) {
+      .page-shell { width: calc(100% - 28px); }
+      .brand { gap: 7px; }
+      .topbar nav { gap: 10px; }
+      .topbar { font-size: 8px; }
+      .hero { padding-top: 54px; }
+      .hero-art { width: 82%; }
+      .memory-grid { gap: 24px 10px; }
+      .photo-label { inset-inline: 10px; font-size: 8px; }
+      .photo-label span:last-child { font-size: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar page-shell">
+    <a class="brand" href="#top" aria-label="For my favorite girl, back to top">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span>A little love letter</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#letter">The letter</a>
+      <a href="#memories">Our moments</a>
+      <a href="#birthday">Your day</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A little something for your 21st · made with love</p>
+        <h1 id="hero-title"><span>Twenty</span><span class="second-line">One.</span></h1>
+        <p class="hero-note">To the girl who makes the ordinary feel like <em>our favorite story.</em></p>
+      </div>
+      <div class="hero-art">
+        <div class="photo hero-photo">
+          <img src="photos/optimized/DSCF8804.jpg" alt="Her looking at artwork in a gallery">
+          <div class="photo-label"><span>Photo 01 · A gallery portrait</span><span>♥</span></div>
+        </div>
+        <div class="hero-sticker" aria-hidden="true">made<br>for you<br>♡</div>
+      </div>
+      <a class="scroll-cue" href="#letter">Scroll for your little surprise</a>
+    </section>
+
+    <section class="love-note" id="letter" aria-labelledby="letter-title">
+      <div class="love-note-inner">
+        <div>
+          <p class="section-kicker">01 / A note for you</p>
+          <h2 class="note-heading" id="letter-title">To my<br>favorite person.</h2>
+        </div>
+        <p class="note-copy">
+          Happy 21st, beautiful. I hope this next chapter brings you all the little things you deserve: slow mornings, loud laughs, big dreams, and a hundred reasons to feel loved. Thank you for making my world warmer just by being in it. Here's to celebrating you today, and choosing you in all the ordinary days, too.
+          <span class="note-signoff">All my love, always ♡</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="memories page-shell" id="memories" aria-labelledby="memories-title">
+      <div class="memories-heading">
+        <div>
+          <p class="section-kicker">02 / Little snapshots of us</p>
+          <h2 id="memories-title">My favorite<br>kind of days.</h2>
+        </div>
+        <p class="memories-aside">The big adventures are lovely. It's the little in-between bits I want to keep forever.</p>
+      </div>
+
+      <div class="memory-grid">
+        <figure class="memory-card">
+          <div class="photo photo-02">
+            <img src="photos/optimized/DSCF8691.jpg" alt="Her taking in the art at a gallery">
+            <div class="photo-label"><span>Photo 02 · In her element</span><span>✦</span></div>
+          </div>
+          <figcaption><span>A day among the art</span><span>01 / 03</span></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="photo photo-03">
+            <img src="photos/optimized/DSCF8693.jpg" alt="A portrait of her at the gallery">
+            <div class="photo-label"><span>Photo 03 · Her, in a moment</span><span>♡</span></div>
+          </div>
+          <figcaption><span>My favorite view</span><span>02 / 03</span></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="photo photo-04">
+            <img src="photos/optimized/DSCF8808.jpg" alt="A close portrait of her in warm gallery light">
+            <div class="photo-label"><span>Photo 04 · A closer look</span><span>✿</span></div>
+          </div>
+          <figcaption><span>Could do this forever</span><span>03 / 03</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="little-things" aria-labelledby="things-title">
+      <div class="little-things-inner page-shell">
+        <div>
+          <p class="section-kicker">03 / A list I could keep adding to</p>
+          <h2 id="things-title">21 things<br>I adore about you.</h2>
+        </div>
+        <ol class="things-list">
+          <li><span>01</span>Your laugh that makes me laugh, too.</li>
+          <li><span>02</span>The way you make everyone feel at home.</li>
+          <li><span>03</span>Your big heart and your brave little dreams.</li>
+          <li><span>04</span>How even an ordinary day is better with you.</li>
+          <li><span>05</span>Everything that makes you, wonderfully you.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="closing page-shell" id="birthday" aria-labelledby="birthday-title">
+      <p class="section-kicker">04 / The best is yet to come</p>
+      <h2 id="birthday-title">Here's to <em>you,</em><br>my love.</h2>
+      <div class="photo photo-05">
+        <img src="photos/optimized/DSCF8729.jpg" alt="Her standing among the gallery exhibits">
+        <div class="photo-label"><span>Photo 05 · A gallery day</span><span>✦</span></div>
+      </div>
+      <p class="closing-note">Twenty-one looks beautiful on you. Happy birthday, sweetheart.</p>
+      <div class="photo photo-06">
+        <img src="photos/optimized/DSCF8843.jpg" alt="The two of you sharing a happy moment at the gallery">
+        <div class="photo-label"><span>Photo 06 · One for keeps</span><span>♥</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-shell">
+    <span>Made for you, with all my heart</span>
+    <a href="#top">Back to the beginning ↑</a>
+  </footer>
+</body>
+</html>
